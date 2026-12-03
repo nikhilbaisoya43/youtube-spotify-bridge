@@ -22,10 +22,9 @@
 
 ```bash
 cd ~/Desktop/hasslefree_2/extensions/youtube-spotify-bridge
-cp .env.example .env
 ```
 
-Edit `.env` and add your Spotify credentials:
+Create a `.env` file here (it is gitignored) with your Spotify credentials:
 ```
 SPOTIFY_CLIENT_ID=your_client_id
 SPOTIFY_CLIENT_SECRET=your_client_secret

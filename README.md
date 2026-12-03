@@ -79,7 +79,6 @@ youtube-spotify-bridge/
 ├── assets/
 │   └── icons/              # Extension icons
 ├── dist/                   # Bundled output (after npm run build)
-├── .env.example
 ├── .gitignore
 └── node_modules/
 ```
