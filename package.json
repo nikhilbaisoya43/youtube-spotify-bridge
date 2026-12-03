@@ -1,0 +1,20 @@
+{
+  "name": "youtube-spotify-bridge",
+  "version": "0.1.0",
+  "description": "Brave extension to sync YouTube music to Spotify",
+  "author": "nikhilbaisoya43",
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild src/background/index.js src/content/index.js src/content/spotify-watcher.js src/ui/popup.jsx src/ui/widget.jsx --bundle --outdir=dist --watch",
+    "build": "esbuild src/background/index.js src/content/index.js src/content/spotify-watcher.js src/ui/popup.jsx src/ui/widget.jsx --bundle --outdir=dist --minify",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@babel/preset-react": "^7.22.0",
+    "esbuild": "^0.28.2"
+  }
+}

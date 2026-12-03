@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube → Spotify Bridge",
+  "version": "0.1.0",
+  "description": "Automatically play YouTube songs on Spotify with unified playback control",
+  "author": "nikhilbaisoya43",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "webRequest",
+    "contentSettings"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://open.spotify.com/*",
+    "https://api.spotify.com/*"
+  ],
+  "background": {
+    "service_worker": "dist/background/index.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "dist/content/index.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "dist/content/spotify-watcher.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "YouTube → Spotify Bridge"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/ui/widget.html",
+        "src/ui/volume-widget.html"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}
